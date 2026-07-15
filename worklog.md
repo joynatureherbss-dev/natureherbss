@@ -44,3 +44,22 @@ Stage Summary:
 - Project is fully functional and deployment-ready.
 - 3 multipage-style views (home + 3 product pages + analytics) all working within the single / route via client-side navigation.
 - Real 3D models (React Three Fiber), scroll-driven animations (Framer Motion), and a complete trackable analytics system (Prisma + REST APIs + live dashboard) are all verified in-browser.
+
+---
+Task ID: 11
+Agent: main
+Task: Change product 3D model to a tube style and use green background in footer.
+
+Work Log:
+- Redesigned ProductModel3D.tsx: replaced the short wide jar with a tall cosmetic TUBE. New geometry: tall tapered cylindrical body (radius 0.5→0.53, height 2.0) + rounded hemispherical bottom + secondary-color label band shell + embossed leaf emblems + gold brand ring + shoulder frustum narrowing to a neck + gold screw cap with dome top + two cap ridge detail rings + highlight strip. Adjusted camera (pulled back to z=5.4, fov 38) and contact shadow plane (y=-1.7) to frame the taller tube. Kept floating leaves, sparkles, auto-rotation, and per-product accent colors.
+- Updated Footer.tsx background from flat `bg-forest` to a vibrant green gradient `bg-gradient-to-br from-[#4A7C5F] via-[#3d7a52] to-[#2F5D43]` so the footer reads clearly as green.
+- Ran `bun run lint` — clean.
+- Verified with Agent Browser + VLM:
+  * Hero: 3D model is now a tall cylindrical tube with a gold cap (green body for BustLift), rendered cleanly.
+  * Product page (StretchResolve): tube body in beige with gold cap, accent colors applied correctly.
+  * Footer: medium-dark natural green gradient, all content (brand, links, trust badges) readable with good contrast.
+
+Stage Summary:
+- 3D product model is now tube-style across hero, product cards, product pages, and related-products strip.
+- Footer background is a clear, vibrant green gradient.
+- Both changes verified in-browser; no regressions.

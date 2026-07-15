@@ -8,7 +8,6 @@ import {
   OrbitControls,
   ContactShadows,
   Sparkles,
-  RoundedBox,
   Html,
 } from "@react-three/drei";
 import * as THREE from "three";
@@ -21,10 +20,10 @@ interface ModelAccent {
 }
 
 /**
- * A stylised botanical cream-jar built entirely from primitives so it
- * works in the sandbox without external GLTF assets.
+ * A stylised botanical cream TUBE (cosmetic squeeze-tube with a screw cap)
+ * built entirely from primitives so it works in the sandbox without GLTF assets.
  */
-function CreamJar({ accent }: { accent: ModelAccent }) {
+function CreamTube({ accent }: { accent: ModelAccent }) {
   const group = useRef<THREE.Group>(null);
 
   useFrame((state) => {
@@ -34,58 +33,99 @@ function CreamJar({ accent }: { accent: ModelAccent }) {
   });
 
   return (
-    <group ref={group} dispose={null}>
-      {/* Jar body */}
-      <RoundedBox args={[1.7, 1.25, 1.7]} radius={0.32} smoothness={6} position={[0, -0.15, 0]} castShadow receiveShadow>
+    <group ref={group} dispose={null} position={[0, -0.15, 0]}>
+      {/* ===== Tube body (tall cylinder, slightly tapered) ===== */}
+      <mesh position={[0, -0.45, 0]} castShadow receiveShadow>
+        <cylinderGeometry args={[0.5, 0.53, 2.0, 64]} />
         <meshStandardMaterial
           color={accent.primary}
-          roughness={0.35}
-          metalness={0.12}
-          envMapIntensity={0.8}
+          roughness={0.32}
+          metalness={0.14}
+          envMapIntensity={0.85}
         />
-      </RoundedBox>
+      </mesh>
 
-      {/* Label band */}
-      <mesh position={[0, -0.18, 0]} castShadow>
-        <cylinderGeometry args={[0.866, 0.866, 0.5, 64, 1, true]} />
+      {/* Rounded bottom (hemisphere) */}
+      <mesh position={[0, -1.45, 0]} castShadow receiveShadow scale={[1, 0.5, 1]}>
+        <sphereGeometry args={[0.53, 64, 32]} />
+        <meshStandardMaterial color={accent.primary} roughness={0.32} metalness={0.14} envMapIntensity={0.85} />
+      </mesh>
+
+      {/* ===== Label band (secondary color shell around the body) ===== */}
+      <mesh position={[0, -0.35, 0]} castShadow>
+        <cylinderGeometry args={[0.504, 0.504, 1.0, 64, 1, true]} />
         <meshStandardMaterial
           color={accent.secondary}
           roughness={0.5}
-          metalness={0.05}
+          metalness={0.06}
           side={THREE.DoubleSide}
         />
       </mesh>
 
-      {/* Lid base */}
-      <mesh position={[0, 0.62, 0]} castShadow>
-        <cylinderGeometry args={[0.92, 0.88, 0.34, 64]} />
-        <meshStandardMaterial color={accent.lid} roughness={0.25} metalness={0.85} envMapIntensity={1.2} />
+      {/* Embossed leaf emblem on the front of the label */}
+      <mesh position={[0, -0.55, 0.5]} rotation={[0, 0, 0.25]} castShadow>
+        <sphereGeometry args={[0.17, 24, 24]} />
+        <meshStandardMaterial color={accent.lid} roughness={0.4} metalness={0.6} transparent opacity={0.95} />
+      </mesh>
+      <mesh position={[0, -0.2, 0.5]} rotation={[0, 0, -0.2]} castShadow>
+        <sphereGeometry args={[0.1, 24, 24]} />
+        <meshStandardMaterial color={accent.lid} roughness={0.4} metalness={0.6} transparent opacity={0.85} />
       </mesh>
 
-      {/* Lid top inset */}
-      <mesh position={[0, 0.81, 0]} castShadow>
-        <cylinderGeometry args={[0.74, 0.78, 0.08, 64]} />
-        <meshStandardMaterial color={accent.primary} roughness={0.3} metalness={0.5} envMapIntensity={1} />
+      {/* Brand line on label (thin gold ring) */}
+      <mesh position={[0, 0.18, 0]}>
+        <torusGeometry args={[0.5, 0.012, 12, 64]} />
+        <meshStandardMaterial color={accent.lid} roughness={0.3} metalness={0.9} />
       </mesh>
 
-      {/* Gold rim ring */}
-      <mesh position={[0, 0.86, 0]}>
-        <torusGeometry args={[0.5, 0.035, 16, 64]} />
-        <meshStandardMaterial color={accent.lid} roughness={0.2} metalness={0.95} />
+      {/* ===== Shoulder (frustum narrowing body → neck) ===== */}
+      <mesh position={[0, 0.7, 0]} castShadow>
+        <cylinderGeometry args={[0.19, 0.5, 0.32, 64]} />
+        <meshStandardMaterial color={accent.primary} roughness={0.34} metalness={0.14} envMapIntensity={0.85} />
       </mesh>
 
-      {/* Embossed leaf on front of label */}
-      <group position={[0, -0.18, 0.86]} rotation={[0, 0, 0.2]}>
-        <mesh>
-          <sphereGeometry args={[0.16, 24, 24]} />
-          <meshStandardMaterial color={accent.lid} roughness={0.4} metalness={0.6} transparent opacity={0.92} />
-        </mesh>
-      </group>
+      {/* ===== Neck ===== */}
+      <mesh position={[0, 0.92, 0]} castShadow>
+        <cylinderGeometry args={[0.19, 0.19, 0.12, 64]} />
+        <meshStandardMaterial color={accent.primary} roughness={0.4} metalness={0.2} />
+      </mesh>
 
-      {/* Subtle highlight strip */}
-      <mesh position={[0.45, 0.1, 0.6]} rotation={[0, -0.5, 0]}>
-        <planeGeometry args={[0.18, 0.9]} />
-        <meshStandardMaterial color="#ffffff" transparent opacity={0.12} side={THREE.DoubleSide} />
+      {/* Thread / rim ring at base of neck */}
+      <mesh position={[0, 0.98, 0]}>
+        <torusGeometry args={[0.19, 0.022, 16, 64]} />
+        <meshStandardMaterial color={accent.lid} roughness={0.25} metalness={0.9} />
+      </mesh>
+
+      {/* ===== Cap (screw cap, gold) ===== */}
+      <mesh position={[0, 1.28, 0]} castShadow>
+        <cylinderGeometry args={[0.25, 0.23, 0.58, 64]} />
+        <meshStandardMaterial color={accent.lid} roughness={0.22} metalness={0.88} envMapIntensity={1.3} />
+      </mesh>
+
+      {/* Cap top dome */}
+      <mesh position={[0, 1.6, 0]} castShadow>
+        <cylinderGeometry args={[0.25, 0.25, 0.06, 64]} />
+        <meshStandardMaterial color={accent.lid} roughness={0.2} metalness={0.92} envMapIntensity={1.3} />
+      </mesh>
+      <mesh position={[0, 1.64, 0]} scale={[1, 0.45, 1]}>
+        <sphereGeometry args={[0.25, 64, 32]} />
+        <meshStandardMaterial color={accent.lid} roughness={0.2} metalness={0.92} envMapIntensity={1.3} />
+      </mesh>
+
+      {/* Cap ridge detail (two thin rings) */}
+      <mesh position={[0, 1.18, 0]}>
+        <torusGeometry args={[0.245, 0.012, 12, 64]} />
+        <meshStandardMaterial color={accent.primary} roughness={0.3} metalness={0.5} />
+      </mesh>
+      <mesh position={[0, 1.4, 0]}>
+        <torusGeometry args={[0.248, 0.012, 12, 64]} />
+        <meshStandardMaterial color={accent.primary} roughness={0.3} metalness={0.5} />
+      </mesh>
+
+      {/* Subtle vertical highlight strip */}
+      <mesh position={[0.3, -0.45, 0.4]} rotation={[0, -0.6, 0]}>
+        <planeGeometry args={[0.12, 1.8]} />
+        <meshStandardMaterial color="#ffffff" transparent opacity={0.14} side={THREE.DoubleSide} />
       </mesh>
     </group>
   );
@@ -110,13 +150,11 @@ function Leaf({
       ref.current.rotation.y = state.clock.elapsedTime * rotationSpeed * 0.6;
     }
   });
-  // leaf shape via a flattened sphere
   return (
     <Float speed={2} rotationIntensity={0.6} floatIntensity={1.2}>
       <mesh ref={ref} position={position} scale={scale} castShadow>
-        <sphereGeometry args={[0.32, 24, 16]} />
+        <sphereGeometry args={[0.3, 24, 16]} />
         <meshStandardMaterial color={color} roughness={0.5} metalness={0.1} transparent opacity={0.95} />
-        {/* flatten to leaf-like */}
       </mesh>
     </Float>
   );
@@ -132,19 +170,19 @@ function Scene({ accent }: { accent: ModelAccent }) {
 
       <Suspense fallback={null}>
         <Float speed={1.6} rotationIntensity={0.25} floatIntensity={0.6}>
-          <CreamJar accent={accent} />
+          <CreamTube accent={accent} />
         </Float>
 
         {/* floating botanical elements */}
-        <Leaf position={[-1.7, 0.9, 0.4]} scale={0.7} color={accent.secondary} rotationSpeed={0.3} />
-        <Leaf position={[1.8, 0.4, -0.2]} scale={0.55} color={accent.primary} rotationSpeed={-0.25} />
-        <Leaf position={[1.2, 1.4, 0.6]} scale={0.45} color={accent.glow} rotationSpeed={0.4} />
-        <Leaf position={[-1.3, -0.6, 0.8]} scale={0.5} color={accent.secondary} rotationSpeed={-0.35} />
+        <Leaf position={[-1.7, 0.9, 0.4]} scale={0.65} color={accent.secondary} rotationSpeed={0.3} />
+        <Leaf position={[1.8, 0.2, -0.2]} scale={0.5} color={accent.primary} rotationSpeed={-0.25} />
+        <Leaf position={[1.3, 1.5, 0.6]} scale={0.42} color={accent.glow} rotationSpeed={0.4} />
+        <Leaf position={[-1.4, -0.4, 0.8]} scale={0.48} color={accent.secondary} rotationSpeed={-0.35} />
 
         <Sparkles count={36} scale={5} size={2.4} speed={0.4} color={accent.lid} opacity={0.6} />
 
         <ContactShadows
-          position={[0, -1.05, 0]}
+          position={[0, -1.7, 0]}
           opacity={0.45}
           scale={6}
           blur={2.6}
@@ -191,7 +229,7 @@ export default function ProductModel3D({
       <Canvas
         shadows
         dpr={[1, 2]}
-        camera={{ position: [0, 0.4, 4.2], fov: 42 }}
+        camera={{ position: [0, 0.3, 5.4], fov: 38 }}
         gl={{ antialias: true, alpha: true }}
         style={{ background: "transparent" }}
       >

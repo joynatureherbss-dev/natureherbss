@@ -8,7 +8,7 @@ export default function Footer() {
   const { goHome, goProduct, goAnalytics } = useStore();
 
   return (
-    <footer className="mt-auto bg-forest text-primary-foreground">
+    <footer className="mt-auto bg-gradient-to-br from-[#4A7C5F] via-[#3d7a52] to-[#2F5D43] text-primary-foreground">
       {/* trust strip */}
       <div className="border-b border-white/10">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-8 sm:grid-cols-3 sm:px-6 lg:px-8">
