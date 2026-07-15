@@ -1,0 +1,48 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model TrackingEvent {
+  id        String   @id @default(cuid())
+  sessionId String
+  type      String // page_view | product_view | scroll_depth | cta_click | section_enter | lead_submit | session_start
+  target    String? // product slug, section id, cta label
+  value     String? // scroll %, etc.
+  meta      String? // JSON string for extra data
+  createdAt DateTime @default(now())
+
+  @@index([sessionId])
+  @@index([type])
+  @@index([createdAt])
+}
+
+model Lead {
+  id        String   @id @default(cuid())
+  sessionId String
+  name      String
+  email     String
+  phone     String?
+  product   String
+  message   String?
+  createdAt DateTime @default(now())
+
+  @@index([product])
+  @@index([createdAt])
+}
+
+model Product {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  name      String
+  tagline   String
+  price     Float
+  createdAt DateTime @default(now())
+}

@@ -1,0 +1,239 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-brand-gold: var(--gold);
+  --color-brand-sage: var(--sage);
+  --color-brand-forest: var(--forest);
+  --color-brand-cream: var(--cream);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.875rem;
+  /* NatureHurbss brand palette — botanical, warm, premium */
+  --background: #FAF6EC;
+  --foreground: #1E2A22;
+  --card: #FFFFFF;
+  --card-foreground: #1E2A22;
+  --popover: #FFFFFF;
+  --popover-foreground: #1E2A22;
+  --primary: #2F5D43;
+  --primary-foreground: #F5EFDF;
+  --secondary: #E7E0CF;
+  --secondary-foreground: #2F5D43;
+  --muted: #F0EADB;
+  --muted-foreground: #6B7A6E;
+  --accent: #C9A35A;
+  --accent-foreground: #2A2415;
+  --destructive: #B23A48;
+  --border: #E2DAC6;
+  --input: #E2DAC6;
+  --ring: #2F5D43;
+  --gold: #C9A35A;
+  --sage: #8BA888;
+  --forest: #2F5D43;
+  --cream: #FAF6EC;
+  --chart-1: #2F5D43;
+  --chart-2: #C9A35A;
+  --chart-3: #8BA888;
+  --chart-4: #B5895E;
+  --chart-5: #6B8E7F;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #1E2A22;
+  --sidebar-primary: #2F5D43;
+  --sidebar-primary-foreground: #F5EFDF;
+  --sidebar-accent: #F0EADB;
+  --sidebar-accent-foreground: #2F5D43;
+  --sidebar-border: #E2DAC6;
+  --sidebar-ring: #2F5D43;
+}
+
+.dark {
+  --background: #16201A;
+  --foreground: #F0EADB;
+  --card: #1F2B23;
+  --card-foreground: #F0EADB;
+  --popover: #1F2B23;
+  --popover-foreground: #F0EADB;
+  --primary: #8BA888;
+  --primary-foreground: #16201A;
+  --secondary: #2A3A2F;
+  --secondary-foreground: #F0EADB;
+  --muted: #243029;
+  --muted-foreground: #9CAFA0;
+  --accent: #C9A35A;
+  --accent-foreground: #2A2415;
+  --destructive: #E06A78;
+  --border: #2F3F35;
+  --input: #2F3F35;
+  --ring: #8BA888;
+  --gold: #C9A35A;
+  --sage: #8BA888;
+  --forest: #2F5D43;
+  --cream: #16201A;
+  --chart-1: #8BA888;
+  --chart-2: #C9A35A;
+  --chart-3: #6B8E7F;
+  --chart-4: #B5895E;
+  --chart-5: #4A7C5F;
+  --sidebar: #1F2B23;
+  --sidebar-foreground: #F0EADB;
+  --sidebar-primary: #8BA888;
+  --sidebar-primary-foreground: #16201A;
+  --sidebar-accent: #2A3A2F;
+  --sidebar-accent-foreground: #F0EADB;
+  --sidebar-border: #2F3F35;
+  --sidebar-ring: #8BA888;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-playfair), Georgia, serif;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-playfair), Georgia, serif;
+  }
+  .font-sans {
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .perspective-2000 {
+    perspective: 2000px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+  .glass {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+  .glass-dark {
+    background: rgba(22, 32, 26, 0.55);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+  .text-gradient-gold {
+    background: linear-gradient(120deg, #C9A35A 0%, #E8C97A 50%, #C9A35A 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .text-gradient-forest {
+    background: linear-gradient(120deg, #2F5D43 0%, #6B8E7F 60%, #2F5D43 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .bg-grain {
+    background-image: radial-gradient(rgba(47, 93, 67, 0.04) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  .shadow-soft {
+    box-shadow: 0 10px 40px -12px rgba(30, 42, 34, 0.18), 0 4px 12px -4px rgba(30, 42, 34, 0.08);
+  }
+  .shadow-glow-gold {
+    box-shadow: 0 0 0 1px rgba(201, 163, 90, 0.25), 0 18px 50px -12px rgba(201, 163, 90, 0.35);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(47, 93, 67, 0.35);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(47, 93, 67, 0.55);
+  background-clip: content-box;
+}
+
+/* Scroll-driven marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(2deg); }
+}
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
